@@ -47,7 +47,7 @@ Docker Adapter uses environment variables for configuration:
 - `HEALTH_HOST` (default: `127.0.0.1`): Host to bind the health check server to
 - `HEALTH_PORT` (default: `8080`): Port to bind the health check server to
 
-Set these when running your container:
+These variables can be overridden when running your container. For example:
 
 ```bash
 docker run -e HEALTH_HOST=0.0.0.0 -e HEALTH_PORT=9000 my-app
