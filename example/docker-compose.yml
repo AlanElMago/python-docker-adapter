@@ -9,6 +9,8 @@ services:
       - HOST=borkserver
       - PORT=80
       - CHUNK_SIZE=1024
+    ports:
+      - 80:80
     healthcheck:
       test: ["CMD", "sh", "-c", "echo | nc 127.0.0.1 8080"]
       interval: 10s
