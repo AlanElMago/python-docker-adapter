@@ -1,0 +1,17 @@
+services:
+  borkserver:
+    build: ./borkserver
+    image: borkserver:latest
+    container_name: borkserver
+    environment:
+      - HEALTH_HOST=127.0.0.1
+      - HEALTH_PORT=8080
+      - HOST=borkserver
+      - PORT=80
+      - CHUNK_SIZE=1024
+    healthcheck:
+      test: ["CMD", "sh", "-c", "echo | nc 127.0.0.1 8080"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
