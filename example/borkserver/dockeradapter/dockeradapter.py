@@ -14,8 +14,6 @@ def health_check(s: socket.socket) -> None:
     conn.sendall(b'OK')
 
 def init_health_check() -> None:
-    global kill
-
     with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
         try:
             s.bind((HEALTH_HOST, int(HEALTH_PORT)))

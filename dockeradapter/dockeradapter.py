@@ -29,8 +29,6 @@ def init_health_check() -> None:
     '''
     Initializes the health check socket and listens for requests.
     '''
-    global kill
-
     with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
         try:
             s.bind((HEALTH_HOST, int(HEALTH_PORT)))
