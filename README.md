@@ -14,7 +14,6 @@ Docker Adapter provides a minimal abstraction layer for containerized applicatio
 When running applications in Docker, it's important to:
 1. Respond to Docker's health check probes to indicate the container is running properly.
 2. Handle shutdown signals gracefully to allow in-flight requests to complete.
-3. Avoid zombie processes and force kills.
 
 Docker Adapter handles the boilerplate for these concerns.
 
@@ -140,8 +139,8 @@ You should see: `hello, bork, bork, bork`
 5 seconds after starting, you can verify the health status of the container using `docker ps`. You should see the container status as `healthy`. An example output is shown below.
 
 ```
-CONTAINER ID   IMAGE               COMMAND            CREATED         STATUS                   PORTS     NAMES
-eaa56a103b9a   borkserver:latest   "python main.py"   5 seconds ago   Up 5 seconds (healthy)             borkserver
+CONTAINER ID   IMAGE               COMMAND            CREATED         STATUS                   PORTS                                 NAMES
+eaa56a103b9a   borkserver:latest   "python main.py"   5 seconds ago   Up 5 seconds (healthy)   0.0.0.0:80->80/tcp, [::]:80->80/tcp   borkserver
 ```
 
 **Note**: The container is able to perform this health check because the Dockerfile includes `RUN apk add --no-cache netcat-openbsd`, which installs `netcat` so the container can test its own health endpoint.
